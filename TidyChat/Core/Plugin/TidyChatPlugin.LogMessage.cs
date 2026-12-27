@@ -71,13 +71,15 @@ public sealed partial class TidyChatPlugin
             return;
         }
 
-        if (logMessageId is 7027 or 7011)
+        uint shownId = logMessageId switch
         {
-            ChatGui.Print(Better.NoviceNetworkJoinMessage(Configuration));
-        }
-        else if (logMessageId == 7030)
+            7011 or 7027 => 7025,
+            7030 => 7030,
+            _ => 0
+        };
+        if (shownId != 0 && LogMessageCatalog.TryGetCompactLine(shownId, out var line))
         {
-            ChatGui.Print(Better.NoviceNetworkLeaveMessage(Configuration));
+            ChatGui.Print(Better.NoviceNetworkMessage(line, Configuration));
         }
     }
 

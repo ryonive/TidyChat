@@ -43,4 +43,18 @@ public class OptionExampleTests
             .ToList();
         Assert.That(missing, Is.Empty, string.Join(", ", missing));
     }
+
+    [TestCase(Lumina.Data.Language.English, "You have joined", "You have left")]
+    [TestCase(Lumina.Data.Language.German, "beigetreten", "verlassen")]
+    [TestCase(Lumina.Data.Language.French, "rejoint", "quitté")]
+    [TestCase(Lumina.Data.Language.Japanese, "参加", "退出")]
+    public void The_novice_network_lines_come_from_the_game(Lumina.Data.Language language, string joined, string left)
+    {
+        LogMessageCatalog.Load(_gameData!.GetExcelSheet<LogMessage>(language)!, TidyChatPlugin.Log);
+        Assert.Multiple(() =>
+        {
+            Assert.That(LogMessageCatalog.TryGetCompactLine(7025, out var line) ? line : "", Does.Contain(joined));
+            Assert.That(LogMessageCatalog.TryGetCompactLine(7030, out line) ? line : "", Does.Contain(left));
+        });
+    }
 }
